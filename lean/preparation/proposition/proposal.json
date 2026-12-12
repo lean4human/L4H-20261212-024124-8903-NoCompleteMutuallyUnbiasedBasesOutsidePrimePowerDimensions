@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every integer $d\\ge 2$, if $d$ cannot be written as $p^k$ for any prime $p$ and positive integer $k$",
+      "id": "dimensions",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d →\n    (¬ ∃ p k : ℕ, Nat.Prime p ∧ 0 < k ∧ d = p ^ k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete set consists of $d+1$ pairwise mutually unbiased orthonormal bases of $\\mathbb{C}^d$",
+      "id": "complete-family",
+      "lean_fragment": "¬ ∃ bases : Fin (d + 1) → Fin d → Fin d → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the standard Hermitian inner product $\\langle u,v\\rangle=\\sum_{r=1}^{d}\\overline{u_r}v_r$",
+      "id": "hermitian-inner-product",
+      "lean_fragment": "let innerProduct (b c : Fin (d + 1)) (i j : Fin d) : ℂ :=\n        Finset.univ.sum fun r : Fin d => star (bases b i r) * bases c j r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete set consists of $d+1$ pairwise mutually unbiased orthonormal bases of $\\mathbb{C}^d$",
+      "id": "orthonormal-basis",
+      "lean_fragment": "(∀ (b : Fin (d + 1)) (i j : Fin d),\n        innerProduct b b i j = (if i = j then (1 : ℂ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of distinct bases $B$ and $B'$ in the set and every $u\\in B$ and $v\\in B'$, mutual unbiasedness requires $|\\langle u,v\\rangle|^2=1/d$.",
+      "id": "mutual-unbiasedness",
+      "lean_fragment": "(∀ (b c : Fin (d + 1)) (i j : Fin d), b ≠ c →\n        Complex.normSq (innerProduct b c i j) = (1 : ℝ) / (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then $\\mathbb{C}^d$ has no complete set of mutually unbiased bases.",
+      "id": "nonexistence-direction",
+      "lean_fragment": "¬ ∃ bases : Fin (d + 1) → Fin d → Fin d → ℂ,\n      let innerProduct (b c : Fin (d + 1)) (i j : Fin d) : ℂ :=\n        Finset.univ.sum fun r : Fin d => star (bases b i r) * bases c j r\n      (∀ (b : Fin (d + 1)) (i j : Fin d),\n        innerProduct b b i j = (if i = j then (1 : ℂ) else 0)) ∧\n      (∀ (b c : Fin (d + 1)) (i j : Fin d), b ≠ c →\n        Complex.normSq (innerProduct b c i j) = (1 : ℝ) / (d : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e700ffb4bee531668fe6f3fef31c516ab2d38df6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records the universal nonexistence conjecture. It represents each candidate family by complex coordinates and checks within-basis orthonormality together with the required overlap for every pair of vectors from distinct bases.",
+      "credit": "Daniel McNulty and Stefan Weigert state the general question and conjecture on page four of the cited review. They credit William Wootters and Brian Fields for prime-power constructions and cite Gerhard Zauner for the stronger four-basis exclusion in dimension six.",
+      "motivation": "Complete families of mutually unbiased bases achieve maximal complementarity and can be constructed in prime-power dimensions. The conjecture asks whether these constructions exhaust the dimensions of at least two where a complete family is possible.",
+      "statement": "Can a complete set of mutually unbiased bases exist in a complex dimension that is not a prime power? The conjecture asserts that for every integer $d\\ge 2$, if $d$ cannot be written as $p^k$ for any prime $p$ and positive integer $k$, then $\\mathbb{C}^d$ has no complete set of mutually unbiased bases.",
+      "title": "The nonexistence conjecture for complete mutually unbiased bases outside prime-power dimensions"
+    },
+    "zh": {
+      "contribution": "形式化陈述固定全称不存在性猜想。每个候选基族用复坐标表示，并逐项要求每组基标准正交以及不同基之间的任意一对向量满足规定的重叠条件。",
+      "credit": "Daniel McNulty 与 Stefan Weigert 在所引综述第四页陈述一般问题和猜想。综述将素数幂维数的构造归功于 William Wootters 与 Brian Fields，并将六维中排除四组基的更强猜想归于 Gerhard Zauner。",
+      "motivation": "完备互无偏基族达到最大互补性，已知可以在素数幂维数构造。猜想询问在至少为二的维数中，素数幂维数是否穷尽了能够容许完备基族的情形。",
+      "statement": "维数为非素数幂的复空间中能否存在完备的互无偏基族？猜想断言，对每个整数 $d\\ge 2$，如果 $d$ 不能写成 $p^k$，其中 $p$ 为素数、$k$ 为正整数，那么 $\\mathbb{C}^d$ 中不存在完备的互无偏基族。",
+      "title": "非素数幂维数下完备互无偏基的不存在性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024124-8903-NoCompleteMutuallyUnbiasedBasesOutsidePrimePowerDimensions",
+  "review_scope": {
+    "boundary_cases": "Dimensions zero and one are excluded. Positive powers of one prime, including primes themselves, are outside the hypothesis. Distinct basis indices trigger mutual unbiasedness, while equal indices use the within-basis Gram condition.",
+    "correspondence": {
+      "conclusion": "Every dimension satisfying the hypotheses lacks a family of one more than the dimension many pairwise mutually unbiased orthonormal bases of the complex coordinate space.",
+      "correspondence": "Finite indexing enumerates the basis family, each basis, and each vector coordinate. The within-basis Gram matrix is the identity so the vectors span, and the squared cross-basis norm equals the real reciprocal of the dimension.",
+      "definitions": "Definitions One dot One and One dot Three and equations One dot Two through One dot Five define mutual unbiasedness, completeness, and the dimension convention. The coordinate Hermitian product makes the overlaps explicit.",
+      "hypotheses": "The natural dimension is at least two and has no factorization as one prime to a positive power. Within the rejected existential, each indexed basis is orthonormal and every cross-basis vector pair satisfies the squared-overlap equation.",
+      "reviewer": "site-review-JgSN_N30dlYuyc0G853py0Lgf6vbJk-_hKPD-lfeJ6I",
+      "scope": "The frozen target records the full general conjecture across non-prime-power dimensions. Problems Ten dot One and Ten dot Two independently ask for seven-basis and four-basis exclusions in dimension six, respectively.",
+      "source_statement": "Problem One dot One and Conjecture One dot One on page four of the second arXiv version state the general existence question and the conjectured nonexistence of complete families outside the prime powers."
+    },
+    "dependencies": "The encoding uses Mathlib natural-number primality, finite index types, finite sums and complex arithmetic. Its correspondence uses the standard fact that a full-size orthonormal family in a finite-dimensional space spans it.",
+    "domains": "Dimensions, primes and exponents are natural numbers with the stated lower bounds and primality condition. Vectors have complex coordinates and the overlap equation is real.",
+    "nonvacuity": "Six and ten have more than one distinct prime divisor and are within scope. A single complete family in one such dimension would be a counterexample, while smaller families do not settle the conjecture.",
+    "preparer": "site-publication-e700ffb4bee531668fe6f3fef31c516ab2d38df6",
+    "reviewer": "site-review-JgSN_N30dlYuyc0G853py0Lgf6vbJk-_hKPD-lfeJ6I",
+    "source_sha256": "9ade81b8a55119af088fa3e755448498580d6f1e61de7d4e52bc38b2a50dbbf5",
+    "target_digest": "914473e49d8c790db1609f05930d72b291adef97bc309fd1813c8a6c1b21ab26"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Problem One dot One and Conjecture One dot One on page four of the review, arXiv version two. Definitions One dot One and One dot Three and the convention on composite dimensions appear on page three.",
+    "path": "README.md",
+    "prior_credit": "McNulty and Weigert pose the general existence question and state the nonexistence conjecture in the cited review. They credit Wootters and Fields with constructions of complete sets in prime-power dimensions and cite Gerhard Zauner’s conjecture that at most three mutually unbiased bases exist in dimension six as motivation for the general question.",
+    "revision": "e700ffb4bee531668fe6f3fef31c516ab2d38df6",
+    "sha256": "9ade81b8a55119af088fa3e755448498580d6f1e61de7d4e52bc38b2a50dbbf5"
+  },
+  "source_digest": "9ade81b8a55119af088fa3e755448498580d6f1e61de7d4e52bc38b2a50dbbf5",
+  "sources": {
+    "README.md": {
+      "sha256": "9ade81b8a55119af088fa3e755448498580d6f1e61de7d4e52bc38b2a50dbbf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    (¬ ∃ p k : ℕ, Nat.Prime p ∧ 0 < k ∧ d = p ^ k) →\n    ¬ ∃ bases : Fin (d + 1) → Fin d → Fin d → ℂ,\n      let innerProduct (b c : Fin (d + 1)) (i j : Fin d) : ℂ :=\n        Finset.univ.sum fun r : Fin d => star (bases b i r) * bases c j r\n      (∀ (b : Fin (d + 1)) (i j : Fin d),\n        innerProduct b b i j = (if i = j then (1 : ℂ) else 0)) ∧\n      (∀ (b c : Fin (d + 1)) (i j : Fin d), b ≠ c →\n        Complex.normSq (innerProduct b c i j) = (1 : ℝ) / (d : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "914473e49d8c790db1609f05930d72b291adef97bc309fd1813c8a6c1b21ab26"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one are outside the dimension domain. Primes are excluded by exponent one and composite prime powers are excluded by their positive exponent.",
+      "clause": "dimensions",
+      "conclusion": "The implications leave the family exclusion obligation for each dimension passing both tests, as required by Conjecture One dot One.",
+      "definitions": "The negated existence of a prime and a positive exponent represents exclusion from the prime powers. Over this domain it is equivalent to having two distinct prime divisors.",
+      "dependencies": "The hypotheses use natural number primality and exponentiation. They impose no assumption on the existence or the form of the bases.",
+      "hypotheses": "Both requirements occur before the family claim. The prime test applies to the base and strict positivity applies to the exponent.",
+      "nonvacuity": "Dimension six satisfies the hypotheses because it has the distinct prime divisors two and three. Dimension ten supplies another admissible example.",
+      "quantifiers": "The claim ranges over every integer dimension of at least two. Natural numbers give exactly the same dimension domain after this lower bound.",
+      "scope_and_credit": "The convention is stated on page three of the McNulty and Weigert review in equations One dot Four and One dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All index sets are nonempty. Two basis labels cannot represent the same orthonormal basis because repeated vectors would give cross overlap one.",
+      "clause": "complete-family",
+      "conclusion": "A witness for the existential would supply the full number of bases in Definition One dot Three once it satisfies the two conditions below.",
+      "definitions": "Each vector is a function from the dimension many coordinate indices to the complex numbers. The next two clauses impose the basis and unbiasedness conditions.",
+      "dependencies": "Any complete set can be enumerated using these finite indices. The exclusion of duplicate bases follows from the cross-basis equality and the lower bound on dimension.",
+      "hypotheses": "The indexing applies in every admissible dimension. There is no real-valued, product, or Hadamard-family restriction on the coordinates.",
+      "nonvacuity": "At dimension six the family has seven labels with six vectors each. Coordinate bases can be represented, and the cross-basis condition determines whether a family qualifies.",
+      "quantifiers": "The first finite index ranges over exactly one more than the dimension. Within each basis a second index ranges over exactly the dimension many vectors.",
+      "scope_and_credit": "Definition One dot Three on page three of the review explicitly specifies one more basis than the dimension and requires pairwise mutual unbiasedness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing from a one-based sum in the manuscript to the finite indices in Lean changes only the numbering and preserves every summand.",
+      "clause": "hermitian-inner-product",
+      "conclusion": "The finite expression is the standard Hermitian inner product used in the manuscript and supplies the overlaps in both subsequent tests.",
+      "definitions": "Complex star takes the conjugate of the first vector coordinate and the finite sum pairs it with the corresponding second vector coordinate.",
+      "dependencies": "The expression needs complex conjugation, multiplication and finite summation. It does not assume that the input vectors satisfy any overlap condition.",
+      "hypotheses": "Both vectors belong to the same ambient complex coordinate space throughout the computation, using every coordinate exactly once.",
+      "nonvacuity": "For a standard coordinate vector with its nonzero entry equal to one, the sum against itself is one. Against a different coordinate vector it is zero.",
+      "quantifiers": "The definition applies to every pair of basis labels and every pair of vector indices, including equal labels and equal vector indices.",
+      "scope_and_credit": "The coordinate expression instantiates the Hermitian overlaps of Definition One dot One and equations One dot Two and One dot Three on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal condition excludes zero vectors, and different indices cannot represent a repeated vector because their inner product must vanish.",
+      "clause": "orthonormal-basis",
+      "conclusion": "A linearly independent family of this cardinality spans the space, so the Gram condition produces an orthonormal basis and every such basis satisfies it.",
+      "definitions": "Diagonal entries equal to one give unit vectors and off-diagonal entries equal to zero give orthogonality under the Hermitian inner product.",
+      "dependencies": "The spanning implication uses finite-dimensional complex linear algebra and equality of the family cardinality and the ambient dimension.",
+      "hypotheses": "Exactly the dimension many vectors lie in a complex space of that same dimension. The identity Gram condition makes these vectors linearly independent.",
+      "nonvacuity": "The coordinate unit vectors meet the within-basis equalities in every admissible dimension. Pairwise mutual unbiasedness is a separate condition on the family.",
+      "quantifiers": "The equality is imposed for each basis and every ordered pair of vector indices within that basis, including the diagonal pairs.",
+      "scope_and_credit": "The orthonormal basis requirement belongs to Definition One dot Three and the same-basis diagonal case of equation One dot Three on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal basis labels bypass this test. The dimension is at least two, so the real denominator is positive and its reciprocal is strictly below one.",
+      "clause": "mutual-unbiasedness",
+      "conclusion": "The equation imposes exactly the transition probability required by Definition One dot One on every vector pair from distinct bases.",
+      "definitions": "Complex norm squared is the real squared modulus of the Hermitian overlap, and the real division gives the reciprocal of the dimension.",
+      "dependencies": "Complex squared modulus is unchanged on conjugation, so requiring both orders of each pair adds no restriction. The Hermitian sum is the only overlap used.",
+      "hypotheses": "The distinct-label hypothesis is local to the cross-basis relation. Every basis separately satisfies the within-basis condition.",
+      "nonvacuity": "Each possible family has at least three basis labels and nonempty sets of vectors. The distinct-label implication has genuine instances for each admissible dimension.",
+      "quantifiers": "Every ordered choice of distinct basis labels is tested for every choice of one vector from each basis. Both vector indices range independently.",
+      "scope_and_credit": "Definition One dot One and equation One dot Two on page three state this cross-basis relation. Equation One dot Three records it for a complete family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Specializing to dimension six asks about seven bases. Excluding four bases there implies the seven-basis exclusion by taking a subfamily of a hypothetical seven.",
+      "clause": "nonexistence-direction",
+      "conclusion": "A proof excludes complete families in every admissible dimension. A complete family in a single admissible dimension would refute the conjecture.",
+      "definitions": "The forbidden witness is the coordinate family satisfying the conjunction of the unit Gram condition and all distinct-basis overlap equalities.",
+      "dependencies": "The proposition uses only the dimension test and the two basis conditions. The known constructions in prime-power dimensions are background to the significance of the claim.",
+      "hypotheses": "The target excludes families only after the dimension lower bound and the exclusion of prime-power dimensions apply.",
+      "nonvacuity": "The dimension assumptions admit examples such as six and ten. The nonexistence assertion concerns complete families, so the existence of a smaller family does not refute it.",
+      "quantifiers": "The outer statement applies to every admissible dimension. The inner negation covers every candidate complete family in that dimension.",
+      "scope_and_credit": "Problem One dot One asks the existence question and Conjecture One dot One takes the nonexistence direction on page four. Zauner proposed the separate six-dimensional four-basis exclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b65ab1a707635b7b5d7252359b6cd31db2dd09a163197f38ff7fdee9ef068c66",
+  "repository": "lean4human/L4H-20261212-024124-8903-NoCompleteMutuallyUnbiasedBasesOutsidePrimePowerDimensions",
+  "reviewer_operation": "site-review-JgSN_N30dlYuyc0G853py0Lgf6vbJk-_hKPD-lfeJ6I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page four fixes nonexistence in every complex dimension outside the prime powers. The six source clauses account for the dimension bound and prime-power exclusion, the complete family size and coordinate domain, the Hermitian inner product, the orthonormal basis condition, all cross-basis squared overlaps, and the final negation of existence. The two basis conditions apply to the same indexed family. Definitions One dot One and One dot Three and equations One dot Two through One dot Five support these conditions on page three. The two independently phrased six-dimensional problems retain their own scopes.",
+  "source_digest": "9ade81b8a55119af088fa3e755448498580d6f1e61de7d4e52bc38b2a50dbbf5",
+  "target_id": "proposition"
+}

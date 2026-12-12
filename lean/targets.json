@@ -24,6 +24,30 @@
           "value": "结合已知的素数幂维数构造，若猜想成立，就能完整刻画所有至少为二且容许完备互无偏基族的复空间维数。若有反例，则可在至少有两个不同素因子的维数中得到完备基族。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimensions zero and one are excluded. Positive powers of one prime, including primes themselves, are outside the hypothesis. Distinct basis indices trigger mutual unbiasedness, while equal indices use the within-basis Gram condition.",
+        "correspondence": {
+          "conclusion": "Every dimension satisfying the hypotheses lacks a family of one more than the dimension many pairwise mutually unbiased orthonormal bases of the complex coordinate space.",
+          "correspondence": "Finite indexing enumerates the basis family, each basis, and each vector coordinate. The within-basis Gram matrix is the identity so the vectors span, and the squared cross-basis norm equals the real reciprocal of the dimension.",
+          "definitions": "Definitions One dot One and One dot Three and equations One dot Two through One dot Five define mutual unbiasedness, completeness, and the dimension convention. The coordinate Hermitian product makes the overlaps explicit.",
+          "hypotheses": "The natural dimension is at least two and has no factorization as one prime to a positive power. Within the rejected existential, each indexed basis is orthonormal and every cross-basis vector pair satisfies the squared-overlap equation.",
+          "reviewer": "site-review-JgSN_N30dlYuyc0G853py0Lgf6vbJk-_hKPD-lfeJ6I",
+          "scope": "The frozen target records the full general conjecture across non-prime-power dimensions. Problems Ten dot One and Ten dot Two independently ask for seven-basis and four-basis exclusions in dimension six, respectively.",
+          "source_statement": "Problem One dot One and Conjecture One dot One on page four of the second arXiv version state the general existence question and the conjectured nonexistence of complete families outside the prime powers."
+        },
+        "dependencies": "The encoding uses Mathlib natural-number primality, finite index types, finite sums and complex arithmetic. Its correspondence uses the standard fact that a full-size orthonormal family in a finite-dimensional space spans it.",
+        "domains": "Dimensions, primes and exponents are natural numbers with the stated lower bounds and primality condition. Vectors have complex coordinates and the overlap equation is real.",
+        "evidence": {
+          "audit_sha256": "ad32a8596dd3be6bc55644c4c9549e116b0abdba947a74a1589bf7d2e51a16a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b65ab1a707635b7b5d7252359b6cd31db2dd09a163197f38ff7fdee9ef068c66"
+        },
+        "nonvacuity": "Six and ten have more than one distinct prime divisor and are within scope. A single complete family in one such dimension would be a counterexample, while smaller families do not settle the conjecture.",
+        "preparer": "site-publication-e700ffb4bee531668fe6f3fef31c516ab2d38df6",
+        "reviewer": "site-review-JgSN_N30dlYuyc0G853py0Lgf6vbJk-_hKPD-lfeJ6I",
+        "source_sha256": "9ade81b8a55119af088fa3e755448498580d6f1e61de7d4e52bc38b2a50dbbf5",
+        "target_digest": "914473e49d8c790db1609f05930d72b291adef97bc309fd1813c8a6c1b21ab26"
+      },
       "source": {
         "authors": [
           "Daniel McNulty",
@@ -35,7 +59,7 @@
         "revision": "e700ffb4bee531668fe6f3fef31c516ab2d38df6",
         "sha256": "9ade81b8a55119af088fa3e755448498580d6f1e61de7d4e52bc38b2a50dbbf5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "914473e49d8c790db1609f05930d72b291adef97bc309fd1813c8a6c1b21ab26"
     }
   }
