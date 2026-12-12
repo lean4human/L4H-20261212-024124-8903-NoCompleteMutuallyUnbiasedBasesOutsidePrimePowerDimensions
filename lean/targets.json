@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024124-8903-NoCompleteMutuallyUnbiasedBasesOutsidePrimePowerDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can a complete set of mutually unbiased bases exist in a complex dimension that is not a prime power? The conjecture asserts that for every integer $d\\ge 2$, if $d$ cannot be written as $p^k$ for any prime $p$ and positive integer $k$, then $\\mathbb{C}^d$ has no complete set of mutually unbiased bases.",
+          "title": "The nonexistence conjecture for complete mutually unbiased bases outside prime-power dimensions",
+          "value": "Together with the known prime-power constructions, a proof would characterize exactly which complex dimensions of at least two admit a complete set. A counterexample would give a complete set in a dimension with at least two distinct prime divisors."
+        },
+        "zh": {
+          "statement": "维数为非素数幂的复空间中能否存在完备的互无偏基族？猜想断言，对每个整数 $d\\ge 2$，如果 $d$ 不能写成 $p^k$，其中 $p$ 为素数、$k$ 为正整数，那么 $\\mathbb{C}^d$ 中不存在完备的互无偏基族。",
+          "title": "非素数幂维数下完备互无偏基的不存在性猜想",
+          "value": "结合已知的素数幂维数构造，若猜想成立，就能完整刻画所有至少为二且容许完备互无偏基族的复空间维数。若有反例，则可在至少有两个不同素因子的维数中得到完备基族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Problem One dot One and Conjecture One dot One on page four of the review, arXiv version two. Definitions One dot One and One dot Three and the convention on composite dimensions appear on page three.",
+        "path": "README.md",
+        "prior_credit": "McNulty and Weigert pose the general existence question and state the nonexistence conjecture in the cited review. They credit Wootters and Fields with constructions of complete sets in prime-power dimensions and cite Gerhard Zauner’s conjecture that at most three mutually unbiased bases exist in dimension six as motivation for the general question.",
+        "revision": "e700ffb4bee531668fe6f3fef31c516ab2d38df6",
+        "sha256": "9ade81b8a55119af088fa3e755448498580d6f1e61de7d4e52bc38b2a50dbbf5"
+      },
+      "state": "preparing",
+      "target_digest": "914473e49d8c790db1609f05930d72b291adef97bc309fd1813c8a6c1b21ab26"
+    }
+  }
 }
